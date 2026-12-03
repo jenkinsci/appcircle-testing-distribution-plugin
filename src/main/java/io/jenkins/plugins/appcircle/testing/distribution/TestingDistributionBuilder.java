@@ -3,7 +3,6 @@ package io.jenkins.plugins.appcircle.testing.distribution;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.*;
 import hudson.model.AbstractProject;
-import hudson.model.Result;
 import hudson.model.Run;
 import hudson.model.TaskListener;
 import hudson.tasks.BuildStepDescriptor;
@@ -130,12 +129,23 @@ public class TestingDistributionBuilder extends Builder implements SimpleBuildSt
             listener.getLogger().println("App upload process - task id: " + uploadResponse.optString("taskId"));
             uploadService.checkUploadStatus(uploadResponse.optString("taskId"), listener);
 
+        } catch (AbortException | InterruptedException e) {
+            throw e;
         } catch (URISyntaxException e) {
-            listener.error("Invalid URI: " + e.getMessage());
+            throw new AbortException("Invalid URI: " + e.getMessage());
         } catch (Exception e) {
-            listener.getLogger().println(e.getMessage());
-            run.setResult(Result.FAILURE);
+            if (Thread.interrupted()) {
+                InterruptedException interrupted = new InterruptedException(failureMessage(e));
+                interrupted.initCause(e);
+                throw interrupted;
+            }
+            throw new AbortException(failureMessage(e));
         }
+    }
+
+    private static String failureMessage(Exception e) {
+        String failure = e.getMessage();
+        return failure == null || failure.isBlank() ? e.toString() : failure;
     }
 
     Boolean validateFileExtension(String filePath) {
