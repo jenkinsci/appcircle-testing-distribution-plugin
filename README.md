@@ -1,8 +1,6 @@
-Appcircle Testing Distribution enables the binary distribution of Android (.apk, .aab) and iOS (.ipa) files, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP.
+Appcircle Testing Distribution enables the distribution of Android (.apk) and iOS (.ipa) binaries, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP. Learn more about [Appcircle testing distribution](https://appcircle.io/testing-distribution)
 
-Appcircle simplifies the distribution of builds to test teams with an extensive platform for managing and tracking applications, versions, testers, and teams. Appcircle integrates with enterprise authentication mechanisms such as LDAP and SSO, ensuring secure distribution of testing packages. Learn more about [Appcircle testing distribution](https://appcircle.io/testing-distribution)
-
-Appcircle's test distribution extension enables developers to create test groups and share builds with them, utilizing enterprise-grade authentication methods. With the Jenkins Extension, this module will be accessible directly from your pipeline.
+With the Appcircle Testing Distribution plugin, developers can create test groups and share builds with them, utilizing enterprise-grade authentication methods. You can access this module directly from your Jenkins pipeline.
 
 ## Exploring Testing Distribution
 
@@ -11,7 +9,7 @@ Testing distribution is the process of distributing test builds to designated te
 ## Benefits of Using Testing Distribution
 
 1. **Simplified Binary Distribution:**
-   - **Skip Traditional Stores:** Share IPA, APK, AAB files directly, avoiding the need to use App Store TestFlight or Google Play Internal Testing.
+   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa) binaries directly to testers, avoiding the need to use Apple's TestFlight or Google Play Internal Testing. Android App Bundles (.aab) are for Google Play submission only and cannot be shared with testers.
 2. **Streamlined Workflow:**
    - **Automated Processes:** Platforms like Appcircle automate the distribution process, saving time and reducing manual effort.
    - **Seamless Integration:** Integrates smoothly with existing DevOps pipelines, enabling efficient build and distribution workflows.
@@ -34,7 +32,7 @@ Testing distribution is the process of distributing test builds to designated te
    - **Better Quality Control:** Ensures that end users receive a more stable and polished product.
    - **Customer Satisfaction:** By delivering higher quality software, customer satisfaction and trust in the product increase.
 
-9. **Re-Sign and Auto-Resign:**
+9. **Re-sign and Auto Re-sign:**
    - **Update Without Rebuilding:** Re-sign iOS and Android binaries with updated signing identities, manually or automatically, and keep distributing without a new build.
 
 Overall, using testing distribution in mobile DevOps significantly enhances the efficiency, security, and effectiveness of the software development process, leading to better products and faster delivery times.
@@ -57,11 +55,9 @@ Note: Both **Appcircle Cloud** and **self-hosted** Appcircle installations are s
 
 ## Getting started
 
-To share your builds with testers, you can create distribution profiles and assign testing groups to these profiles.
-
 ### Testing Distribution
 
-In order to share your builds with testers, you can create distribution profiles and assign testing groups to the distribution profiles.
+To share your builds with testers, you can create distribution profiles and assign testing groups to these profiles. To automatically share uploaded builds with testers, configure Auto Send in the distribution profile settings.
 
 ![Distribution Profile](assets/distribution-start.png)
 
@@ -83,7 +79,7 @@ Go to your Jenkins dashboard and follow, Manage Jenkins > Plugins and search for
 
 ### Add Plugin in Build Steps
 
-Go to your configuration page of the project add a build step.
+Go to the configuration page of your project and add a build step.
 
 ![Build Step](assets/add_pannel.png)
 
@@ -161,7 +157,7 @@ later requests. If you use a Personal API Token of the sub-organization, you do 
 
 - For details on generating an Appcircle Personal API Token, visit [Generating/Managing Personal API Tokens](https://docs.appcircle.io/account/my-organization/security/personal-access-key)
 
-- To create or learn more about Appcircle testing and distribution profiles, please refer to [Creating or Selecting a Distribution Profile](https://docs.appcircle.io/distribute/create-or-select-a-distribution-profile)
+- To create or learn more about Appcircle testing and distribution profiles, please refer to [Creating or Selecting a Distribution Profile](https://docs.appcircle.io/testing-distribution/create-or-select-a-distribution-profile)
 
 - For the full plugin setup guide, see the [Appcircle Testing Distribution documentation](https://docs.appcircle.io/marketplace/jenkins/testing-distribution)
 
