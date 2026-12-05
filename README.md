@@ -1,4 +1,4 @@
-Appcircle Testing Distribution enables the distribution of Android (.apk) and iOS (.ipa) binaries, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP. Learn more about [Appcircle testing distribution](https://appcircle.io/testing-distribution)
+Appcircle Testing Distribution enables the distribution of Android (.apk) and iOS (.ipa) binaries, allowing teams to create test groups and share builds using enterprise authentication methods such as SSO and LDAP. Learn more about [Appcircle testing distribution](https://appcircle.io/testing-distribution?utm_source=jenkins&utm_medium=plugin&utm_campaign=testing_distribution)
 
 With the Appcircle Testing Distribution plugin, developers can create test groups and share builds with them, utilizing enterprise-grade authentication methods. You can access this module directly from your Jenkins pipeline.
 
@@ -9,7 +9,7 @@ Testing distribution is the process of distributing test builds to designated te
 ## Benefits of Using Testing Distribution
 
 1. **Simplified Binary Distribution:**
-   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa) binaries directly to testers, avoiding the need to use Apple's TestFlight or Google Play Internal Testing. Android App Bundles (.aab) are for Google Play submission only and cannot be shared with testers.
+   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa) binaries directly to testers, avoiding the need to use Apple's TestFlight or Google Play Internal Testing. Android App Bundles (.aab) can be uploaded for Google Play submission, but they cannot be shared with testers.
 2. **Streamlined Workflow:**
    - **Automated Processes:** Platforms like Appcircle automate the distribution process, saving time and reducing manual effort.
    - **Seamless Integration:** Integrates smoothly with existing DevOps pipelines, enabling efficient build and distribution workflows.
