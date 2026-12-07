@@ -3,7 +3,6 @@ package io.jenkins.plugins.appcircle.testing.distribution;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import hudson.*;
 import hudson.model.AbstractProject;
-import hudson.model.Result;
 import hudson.model.Run;
 import hudson.model.TaskListener;
 import hudson.tasks.BuildStepDescriptor;
@@ -30,6 +29,7 @@ public class TestingDistributionBuilder extends Builder implements SimpleBuildSt
     private final String message;
     private String authEndpoint;
     private String apiEndpoint;
+    private String subOrganizationName;
 
     @DataBoundConstructor
     public TestingDistributionBuilder(
@@ -67,6 +67,15 @@ public class TestingDistributionBuilder extends Builder implements SimpleBuildSt
         this.apiEndpoint = apiEndpoint;
     }
 
+    public String getSubOrganizationName() {
+        return subOrganizationName;
+    }
+
+    @DataBoundSetter
+    public void setSubOrganizationName(String subOrganizationName) {
+        this.subOrganizationName = subOrganizationName;
+    }
+
     public String getProfileName() {
         return profileName;
     }
@@ -97,16 +106,11 @@ public class TestingDistributionBuilder extends Builder implements SimpleBuildSt
                         + ". For Android, use .apk or .aab. For iOS, use .ipa");
             }
 
-            UserResponse response = AuthService.getAcToken(this.personalAPIToken, this.authEndpoint, listener);
-            listener.getLogger().println("Login is successful.");
+            String accessToken = AuthService.resolveAccessToken(
+                    this.personalAPIToken, this.authEndpoint, this.apiEndpoint, this.subOrganizationName, listener);
 
             UploadService uploadService = new UploadService(
-                    response.getAccessToken(),
-                    message,
-                    appPath,
-                    profileName,
-                    this.createProfileIfNotExists,
-                    this.apiEndpoint);
+                    accessToken, message, appPath, profileName, this.createProfileIfNotExists, this.apiEndpoint);
 
             // The artifact lives in the build workspace on the agent, not on the controller,
             // so resolve it through the FilePath passed to perform() (remote-safe access).
@@ -125,12 +129,23 @@ public class TestingDistributionBuilder extends Builder implements SimpleBuildSt
             listener.getLogger().println("App upload process - task id: " + uploadResponse.optString("taskId"));
             uploadService.checkUploadStatus(uploadResponse.optString("taskId"), listener);
 
+        } catch (AbortException | InterruptedException e) {
+            throw e;
         } catch (URISyntaxException e) {
-            listener.error("Invalid URI: " + e.getMessage());
+            throw new AbortException("Invalid URI: " + e.getMessage());
         } catch (Exception e) {
-            listener.getLogger().println(e.getMessage());
-            run.setResult(Result.FAILURE);
+            if (Thread.interrupted()) {
+                InterruptedException interrupted = new InterruptedException(failureMessage(e));
+                interrupted.initCause(e);
+                throw interrupted;
+            }
+            throw new AbortException(failureMessage(e));
         }
+    }
+
+    private static String failureMessage(Exception e) {
+        String failure = e.getMessage();
+        return failure == null || failure.isBlank() ? e.toString() : failure;
     }
 
     Boolean validateFileExtension(String filePath) {
